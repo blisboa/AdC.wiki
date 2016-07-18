@@ -1,4 +1,4 @@
-            ''/////////////////////CAPA DATOS
+**Capa de Datos:**
             BEGIN TRY
                         ''Codigo
             END TRY
@@ -7,7 +7,7 @@
             END CATCH
             
             
-            ''////////////////////CAPA SERVICIO
+**Capa de Servicio:**
             Try
                         ''Código
             Catch ex As Exception
@@ -18,13 +18,12 @@
             dtError.Rows.Add(ex.InnerException.Message.ToString, ex.ToString)
             dsError.Tables.Add(dtError)
             Return dsError
-Finally
+            Finally
                          LACONEXION.DisConnect()
             End Try
             
                         
-                        
-            ''/////////////////VALIDACIÓN CAPA CLIENTE
+**Capa de Cliente:**
                                    dsReceptor = sd.RunService("servicioEjecutado", dsEnviado)
 
             If (dsReceptor.Tables.Contains("tablaError")) Then
